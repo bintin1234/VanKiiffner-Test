@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+    <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@media (max-width: 700px) {
+  #scroll-container-top {
+    position: static !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    margin-top: 0px !important;
+    background: #fff !important;
+    z-index: 0 !important;
+  }
+  #scroll-container-bottom {
+    position: relative !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    background: #fff !important;
+    z-index: 0 !important;
+  }
+   .header-bar {
+    display: none !important;
+  }
+  .header-bar img {
+    display: none !important;
+  }
+  #scroll-container-top {
+    margin-bottom: 0px !important;
+    z-index: 0 !important;
+  }
+  #scroll-container-bottom {
+    margin-top: 10px !important;
+    z-index: 0 !important;
+  }
+  .header-btn {
+    font-size: 14px !important;
+    padding: 10px 16px !important;
+    min-width: 80px;
+    border: none !important;
+  }
+  .header-bar {
+    justify-content: flex-start !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .scroll-container img {
+    width: 1000px !important;
+    height: auto !important;
+  }
+  .reverse-scroll img {
+    width: 500px !important;
+    height: auto !important;
+  }
+  .header-bar img {
+    width: 150px !important;
+    height: auto !important;
+    align-items: center;
+    padding-top: 20px;
+  }
+  body {
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    background: #fff;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    text-align: center;
+    position: relative !important; /* Add this */
+      scrollbar-width: none; /* Firefox */
+       -ms-overflow-style: none;  /* IE and Edge */
+  }
+   body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+    width: 0 !important;
+    background: transparent !important;
+  }
+ /* Hide vertical scrollbar for scroll containers */
+  .scroll-container,
+  .reverse-scroll {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+  }
+  .header-bar,
+  .scroll-container,
+  .reverse-scroll {
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+    width: 100vw;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+  /* Hide vertical scrollbar for scroll containers on mobile */
+  .scroll-container,
+  .reverse-scroll {
+    scrollbar-width: none; /* Firefox */
+  }
+  .scroll-container::-webkit-scrollbar,
+  .reverse-scroll::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    background: transparent !important;
+  }
+}
+.header-bar img {
+  width: 210px;
+  height: auto;
+  align-items: center;
+}
+
+  body {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in forwards;
+     position: relative !important;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  h2 {
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    font-size: 32px;
+    padding-top: 30px;
+    margin-bottom: 10px;
+  }
+  p {
+    
+        text-decoration: none !important;
+      outline: none !important;
+      cursor: default !important;
+      pointer-events: auto !important;
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;  
+        font-family: Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      color: #555555;
+      text-align: center;
+      margin-top: 50px;
+      margin-bottom: 120px;
+    }
+    .footer-text {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: Bold;
+      color: #000000;  
+      text-align: center;
+      margin-top: 50px;
+      margin-bottom: 120px;
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 15px;
+      margin-bottom: 5px;
+      height: 48px;
+    }
+    .header-bar h2 {
+      font-family: Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: 32px;
+      margin: 0;
+      flex: 1;
+      text-align: center;
+    }
+    .header-btn {
+      font-family: Helvetica, Arial, sans-serif;
+      font-weight: bolder;
+      font-size: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 50px;
+      padding-top: 77px;
+      letter-spacing: 0.05px;
+      color: #9e9e9e;
+      transition: color 0.3s;
+    }
+    .header-btn:hover {
+      color: #000000;
+    }
+
+div.scroll-container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 0;
+  margin-top: 60px;
+  margin-bottom: 0px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+
+.reverse-scroll {
+  width: 100%;
+  max-width: 100px;
+  margin: 0 auto 0px auto;
+  padding: 0;
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+div.scroll-container img {
+    padding: 0px;
+    transition: opacity 0.2s ease, transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+div.scroll-container img:hover {
+    opacity: 0.75;
+    -ms-transform: scale(1.018); /* IE 9 */
+    -webkit-transform: scale(1.018); /* Safari 3-8 */
+    transform: scale(1.018);
+}
+
+div.scroll-container img {
+  padding-left: 3px;
+  padding-right: 3px;
+  padding-top: 0;
+  padding-bottom: 0;
+
+}
+/* Hide header buttons in header bar and show bottom bar only on mobile */
+@media (max-width: 700px) {
+  .header-btn-bar {
+    display: none !important;
+  }
+  .mobile-bottom-bar {
+    display: flex !important;
+  }
+}
+/* Hide by default */
+.top-overlay-image {
+  display: none;
+}
+@media (max-width: 700px) {
+ .top-overlay-image {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: auto;
+    padding-top: 20px;
+    z-index: 9999 !important;
+    pointer-events: none;
+  }
+  }
+
+</style>
+
+<style>
+
+
+div.scroll-container img, .reverse-scroll img {
+  border: none !important;
+  outline: none !important;
+  margin: 0 !important;
+  vertical-align: top !important;
+}
+div.scroll-container a, .reverse-scroll a {
+  border: none !important;
+  outline: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  text-decoration: none !important;
+}
+
+
+</style>
+     <body>
+
+    <img src="./images/VanWhite.png" alt="Overlay" class="top-overlay-image">
+
+        <div class="header-bar" style="margin-bottom: 0; padding-left: 32px; padding-right: 32px;">
+          <a href="about.html" target="_self" class="header-btn-bar" style="margin-right: auto;">
+              <button class="header-btn" onclick="window.location.href='#about'">ABOUT</button>
+            </a>
+          <div style="flex: 1; text-align: center; display: flex; align-items: center; justify-content: center; gap: 16px;">
+            <!-- <h2 style="margin: 0;">VAN KIIFFNER</h2> -->
+            <img src="./images/VanKiiff.png" alt="VanKiiff" style="vertical-align:middle; padding-top:45px;">
+          </div>
+          <a href="contact.html" target="_self" class="header-btn-bar" style="margin-left: auto;">
+            <button class="header-btn" onclick="window.location.href='#contact'">CONTACT</button>
+          </a>
+        </div>
+
+  <div id="scroll-container-top" class="scroll-container">
+      <a href="page2.html" target="_self">
+      <img src="./images/Shootout.png" alt="Shootout" width="960" height="540">
+      </a>
+       <a href="page6.html" target="_self">
+        <img src="./images/John3.png" alt="John3" width="960" height="540">
+      <img src="./images/Kotn.png" alt="Kotn" width="960" height="540">
+      <img src="./images/John5.png" alt="John5" width="960" height="540">
+      </a>
+       <a href="page3.html" target="_self">
+        <img src="./images/1.png" alt="2" width="960" height="540">
+      <img src="./images/Mature.png" alt="Mature" width="960" height="540">
+      <img src="./images/2.png" alt="1" width="960" height="540">
+      </a>
+      <a href="page4.html" target="_self">
+         <img src="./images/D3.png" alt="D3" width="960" height="540">
+         <img src="./images/Dinnerparty.png" alt="Dinnerparty" width="960" height="540">
+          <img src="./images/D4.png" alt="D4" width="960" height="540">
+      </a>
+      <a href="page5.html" target="_self">
+      <img src="./images/T1.png" alt="T1" width="960" height="540">
+      <img src="./images/Taras.png" alt="D4" width="960" height="540">
+      <img src="./images/T3.png" alt="T3" width="960" height="540">
+      </a>
+      <a href="page7.html" target="_self">
+        <img src="./images/R2.png" alt="R2" width="960" height="540">
+      <img src="./images/Rise.png" alt="Rise" width="960" height="540">
+      <img src="./images/R4.png" alt="R4" width="960" height="540">
+      </a>
+      <a href="page8.html" target="_self">
+      <img src="./images/P1.png" alt="P1" width="960" height="540">
+      <img src="./images/Parrot.png" alt="Parrot" width="960" height="540">
+       <img src="./images/P4.png" alt="P4" width="960" height="540">
+      </a>
+      <a href="page9.html" target="_self">
+         <img src="./images/Untitled-1.png" alt="Untitled-1" width="960" height="540">
+      <img src="./images/Blankbox.png" alt="Blankbox" width="960" height="540">
+      <img src="./images/Untitled-2.png" alt="Untitled-2" width="960" height="540">
+      </a>
+      
+    </div>
+
+  <div id="scroll-container-bottom" class="scroll-container reverse-scroll">
+      <a href="page2.html" target="_self">
+      <img src="./images/Shootout.png" alt="Shootout" width="960" height="540">
+      </a>
+       <a href="page6.html" target="_self">
+        <img src="./images/John3.png" alt="John3" width="960" height="540">
+      <img src="./images/Kotn.png" alt="Kotn" width="960" height="540">
+      <img src="./images/John5.png" alt="John5" width="960" height="540">
+      </a>
+       <a href="page3.html" target="_self">
+        <img src="./images/1.png" alt="2" width="960" height="540">
+      <img src="./images/Mature.png" alt="Mature" width="960" height="540">
+      <img src="./images/2.png" alt="1" width="960" height="540">
+      </a>
+      <a href="page4.html" target="_self">
+         <img src="./images/D3.png" alt="D3" width="960" height="540">
+         <img src="./images/Dinnerparty.png" alt="Dinnerparty" width="960" height="540">
+          <img src="./images/D4.png" alt="D4" width="960" height="540">
+      </a>
+      <a href="page5.html" target="_self">
+      <img src="./images/T1.png" alt="T1" width="960" height="540">
+      <img src="./images/Taras.png" alt="D4" width="960" height="540">
+      <img src="./images/T3.png" alt="T3" width="960" height="540">
+      </a>
+      <a href="page7.html" target="_self">
+        <img src="./images/R2.png" alt="R2" width="960" height="540">
+      <img src="./images/Rise.png" alt="Rise" width="960" height="540">
+      <img src="./images/R4.png" alt="R4" width="960" height="540">
+      </a>
+      <a href="page8.html" target="_self">
+      <img src="./images/P1.png" alt="P1" width="960" height="540">
+      <img src="./images/Parrot.png" alt="Parrot" width="960" height="540">
+       <img src="./images/P4.png" alt="P4" width="960" height="540">
+      </a>
+      <a href="page9.html" target="_self">
+         <img src="./images/Untitled-1.png" alt="Untitled-1" width="960" height="540">
+      <img src="./images/Blankbox.png" alt="Blankbox" width="960" height="540">
+      <img src="./images/Untitled-2.png" alt="Untitled-2" width="960" height="540">
+      </a>
+    </div>
+       
+      <script>
+        window.addEventListener('load', function() {
+          // Top scroll-container: left to right
+          const containerTop = document.getElementById('scroll-container-top');
+          let scrollSpeed = 1;
+          let interval = 10;
+          let scrollerID = setInterval(function() {
+            containerTop.scrollLeft += scrollSpeed;
+            if (containerTop.scrollLeft + containerTop.clientWidth >= containerTop.scrollWidth) {
+              clearInterval(scrollerID);
+              scrollerID = null;
+            }
+          }, interval);
+
+          // Bottom scroll-container: right to left
+          const containerBottom = document.getElementById('scroll-container-bottom');
+          let reverseSpeed = 1;
+          let reverseInterval = 10;
+          // Wait for images to load before setting scrollLeft
+          function startBottomScroll() {
+            // Only scroll if there is overflow
+            if (containerBottom.scrollWidth > containerBottom.clientWidth) {
+              containerBottom.scrollLeft = containerBottom.scrollWidth - containerBottom.clientWidth;
+              let reverseID = setInterval(function() {
+                containerBottom.scrollLeft -= reverseSpeed;
+                if (containerBottom.scrollLeft <= 0) {
+                  clearInterval(reverseID);
+                  reverseID = null;
+                }
+              }, reverseInterval);
+            }
+          }
+          // Check if all images are loaded
+          const imgs = containerBottom.getElementsByTagName('img');
+          let loaded = 0;
+          for (let i = 0; i < imgs.length; i++) {
+            if (imgs[i].complete) {
+              loaded++;
+            } else {
+              imgs[i].addEventListener('load', function() {
+                loaded++;
+                if (loaded === imgs.length) {
+                  startBottomScroll();
+                }
+              });
+            }
+          }
+          if (loaded === imgs.length) {
+            startBottomScroll();
+          }
+        });
+      </script>
+
+<p class="footer-text">Copyright Quentin 2025</p>
+
+        <!-- Mobile bottom button bar -->
+        <div class="mobile-bottom-bar" style="display:none; width:100vw; position:fixed; left:0; bottom:0; z-index:1000; background:#fff; box-shadow:0 -2px 8px rgba(0,0,0,0.08); justify-content:center; align-items:center; gap:24px; padding:12px 0;">
+          <a href="about.html" target="_self">
+            <button class="header-btn">ABOUT</button>
+          </a>
+          <a href="contact.html" target="_self">
+            <button class="header-btn">CONTACT</button>
+          </a>
+        </div>
+    </body>
+</html>
